@@ -28,7 +28,7 @@ class MockHttpServer {
   // In-memory data store
   static Map<String, dynamic> employeeData = {
     "id": "EMP-0428",
-    "name": "Alex Morgan",
+    "name": "Jon Latham",
     "department": "Engineering",
     "designation": "Senior Flutter Developer",
     "office": {
@@ -120,9 +120,13 @@ class MockHttpServer {
             .where((r) => r.id != 'att-001' && r.id != 'att-002')
             .toList();
         // If there are seed records, ensure only 4 seed records exist
-        final nonSeeds = filtered.where((r) => !r.id.startsWith('seed-att-')).toList();
-        final seeds = buildSeedRecords().map((e) => AttendanceRecord.fromJson(e)).toList();
-        final combined = [...nonSeeds, ...seeds].take(nonSeeds.isNotEmpty ? 5 : 4).toList();
+        final nonSeeds =
+            filtered.where((r) => !r.id.startsWith('seed-att-')).toList();
+        final seeds = buildSeedRecords()
+            .map((e) => AttendanceRecord.fromJson(e))
+            .toList();
+        final combined =
+            [...nonSeeds, ...seeds].take(nonSeeds.isNotEmpty ? 5 : 4).toList();
 
         attendanceRecords = combined.map((r) => r.toJson()).toList();
         LocalStorageService.saveAttendanceHistory(combined);

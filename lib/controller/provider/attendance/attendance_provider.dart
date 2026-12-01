@@ -436,6 +436,10 @@ class AttendanceProvider extends ChangeNotifier {
         );
       }
 
+      log(
+        "Check-Out location -> lat: ${locationResult.latitude}, lon: ${locationResult.longitude} (distance: ${locationResult.distanceMeters?.toStringAsFixed(1)}m)",
+      );
+
       if (!locationResult.isWithinGeofence) {
         return AttendanceActionResult(
           isSuccess: false,

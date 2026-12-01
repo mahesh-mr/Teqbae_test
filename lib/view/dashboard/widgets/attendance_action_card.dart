@@ -125,10 +125,10 @@ class AttendanceActionCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.rf(context)),
               ),
             ),
-            child: const Text(
+            child: Text(
               "Turn On",
               style: TextStyle(
-                color: Colors.white,
+                color: context.buttonForegroundColor,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -141,8 +141,6 @@ class AttendanceActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final attendanceProvider = context.watch<AttendanceProvider>();
-    final dashboardProvider = context.watch<DashboardProvider>();
-    final employee = dashboardProvider.employee;
     final status = attendanceProvider.todayStatus;
     final checkInTime = attendanceProvider.checkInTime;
     final checkOutTime = attendanceProvider.checkOutTime;
@@ -196,16 +194,6 @@ class AttendanceActionCard extends StatelessWidget {
                   ),
                 ],
               ),
-              if (status == 'checked_in')
-                _badge(
-                  context,
-                  color: context.successColor,
-                  label: _formatDuration(
-                      attendanceProvider.elapsedWorkingDuration),
-                  showDot: true,
-                )
-              else if (status == 'checked_out')
-                _badge(context, color: context.themeColor, label: "Completed"),
             ],
           ),
           SizedBox(height: 12.rh(context)),
@@ -242,14 +230,6 @@ class AttendanceActionCard extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          UiUtils.getSvg(
-                            ConstSvgIcons.checkIn,
-                            color: hasCheckIn
-                                ? context.successColor
-                                : context.primaryGreyColor,
-                            height: 22.rh(context),
-                            width: 22.rw(context),
-                          ),
                           SizedBox(height: 6.rh(context)),
                           UiUtils.textWidgetCard(
                             context: context,
@@ -296,6 +276,18 @@ class AttendanceActionCard extends StatelessWidget {
                                     : context.themeColor,
                               ),
                             ),
+                          SizedBox(
+                            height: 5.rh(context),
+                          ),
+                          if (status == 'checked_in')
+                            UiUtils.textWidgetCard(
+                              context: context,
+                              title: _formatDuration(
+                                  attendanceProvider.elapsedWorkingDuration),
+                              styleType: TextStyleType.smallBold,
+                              fz: 12.rf(context),
+                              color: context.buttonForegroundColor,
+                            )
                         ],
                       ),
                     ),
@@ -330,16 +322,6 @@ class AttendanceActionCard extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          UiUtils.getSvg(
-                            ConstSvgIcons.checkOut,
-                            color: hasCheckOut
-                                ? context.successColor
-                                : (status == 'checked_in'
-                                    ? context.failureColor
-                                    : context.primaryGreyColor),
-                            height: 22.rh(context),
-                            width: 22.rw(context),
-                          ),
                           SizedBox(height: 6.rh(context)),
                           UiUtils.textWidgetCard(
                             context: context,
@@ -392,6 +374,14 @@ class AttendanceActionCard extends StatelessWidget {
                                         : context.primaryGreyColor),
                               ),
                             ),
+                          if (status == 'checked_out')
+                            UiUtils.textWidgetCard(
+                              context: context,
+                              title: 'Completed',
+                              styleType: TextStyleType.smallBold,
+                              fz: 12.rf(context),
+                              color: context.themeColor,
+                            )
                         ],
                       ),
                     ),
@@ -401,26 +391,6 @@ class AttendanceActionCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: 10.rh(context)),
-          Row(
-            children: [
-              Icon(
-                Icons.location_on_outlined,
-                size: 13.rf(context),
-                color: context.primaryGreyColor,
-              ),
-              SizedBox(width: 4.rw(context)),
-              Expanded(
-                child: UiUtils.textWidgetCard(
-                  context: context,
-                  title: employee.office != null
-                      ? "${employee.office!.name} • ${LocationService.permittedRadiusMeters.toInt()}m Geofence restricted"
-                      : "Office • ${LocationService.permittedRadiusMeters.toInt()}m Geofence restricted",
-                  styleType: TextStyleType.extraSmallRegular,
-                  color: context.primaryGreyColor,
-                ),
-              ),
-            ],
-          ),
           if (attendanceProvider.lastCheckInLatitude != null &&
               attendanceProvider.lastCheckInLongitude != null) ...[
             SizedBox(height: 4.rh(context)),
@@ -444,40 +414,6 @@ class AttendanceActionCard extends StatelessWidget {
               ],
             ),
           ],
-        ],
-      ),
-    );
-  }
-
-  Widget _badge(BuildContext context,
-      {required Color color, required String label, bool showDot = false}) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 10.rw(context),
-        vertical: 4.rh(context),
-      ),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(12.rf(context)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showDot) ...[
-            Container(
-              width: 7.rf(context),
-              height: 7.rf(context),
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            SizedBox(width: 6.rw(context)),
-          ],
-          UiUtils.textWidgetCard(
-            context: context,
-            title: label,
-            styleType: TextStyleType.smallBold,
-            fz: 12.rf(context),
-            color: color,
-          ),
         ],
       ),
     );

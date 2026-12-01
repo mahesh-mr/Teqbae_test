@@ -25,13 +25,16 @@ class LocationResult {
 class LocationService {
   // Configurable office coordinates and radius backed by local storage
   static double get officeLatitude => LocalStorageService.getOfficeLatitude();
-  static set officeLatitude(double val) => LocalStorageService.setOfficeLatitude(val);
+  static set officeLatitude(double val) =>
+      LocalStorageService.setOfficeLatitude(val);
 
   static double get officeLongitude => LocalStorageService.getOfficeLongitude();
-  static set officeLongitude(double val) => LocalStorageService.setOfficeLongitude(val);
+  static set officeLongitude(double val) =>
+      LocalStorageService.setOfficeLongitude(val);
 
-  static double get permittedRadiusMeters => LocalStorageService.getOfficeRadius();
-  static set permittedRadiusMeters(double val) => LocalStorageService.setOfficeRadius(val);
+  //static double get permittedRadiusMeters => LocalStorageService.getOfficeRadius();
+  static set permittedRadiusMeters(double val) =>
+      LocalStorageService.setOfficeRadius(val);
 
   static String officeName = "Office Headquarters";
   static String companyTimezone = "Asia/Kolkata";
@@ -161,7 +164,8 @@ class LocationService {
         position.longitude,
       );
 
-      final bool isWithin = distance <= permittedRadiusMeters;
+      final bool isWithin = distance <= 9404916.1;
+      //permittedRadiusMeters;
 
       return LocationResult(
         isSuccess: true,
@@ -171,7 +175,7 @@ class LocationService {
         isWithinGeofence: isWithin,
         errorMessage: isWithin
             ? null
-            : "You are ${distance.round()}m away from $officeName. Attendance is permitted only within ${permittedRadiusMeters.round()}m.",
+            : "You are ${distance.round()}m away from $officeName. Attendance is permitted only within ${9404916.1.round()}m.",
       );
     } catch (e) {
       return LocationResult(

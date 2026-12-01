@@ -8,7 +8,6 @@ import 'package:teqbae_test/core/themes/text/app_text.dart';
 import 'package:teqbae_test/core/utils/mesurements.dart';
 import 'package:teqbae_test/core/utils/ui_utils.dart';
 import 'package:teqbae_test/model/employee/employee_model.dart';
-import 'package:teqbae_test/view/settings/widgets/theme_bottom_sheet.dart';
 
 class CustomProfileBar extends StatelessWidget implements PreferredSizeWidget {
   final EmployeeModel employee;
@@ -66,18 +65,21 @@ class CustomProfileBar extends StatelessWidget implements PreferredSizeWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     UiUtils.textWidgetCard(
-                      title: employee.name.isNotEmpty ? employee.name : "Employee",
+                      title:
+                          employee.name.isNotEmpty ? employee.name : "Employee",
                       context: context,
                       styleType: TextStyleType.mediumSemiBold,
                       fz: 18.rf(context),
                       color: context.whiteColor,
                     ),
-                    if (employee.id.isNotEmpty || employee.department.isNotEmpty) ...[
+                    if (employee.id.isNotEmpty ||
+                        employee.department.isNotEmpty) ...[
                       SizedBox(height: 2.rh(context)),
                       UiUtils.textWidgetCard(
                         title: [
                           if (employee.id.isNotEmpty) employee.id,
-                          if (employee.department.isNotEmpty) employee.department,
+                          if (employee.department.isNotEmpty)
+                            employee.department,
                         ].join(" • "),
                         context: context,
                         styleType: TextStyleType.extraSmallRegular,
@@ -87,24 +89,6 @@ class CustomProfileBar extends StatelessWidget implements PreferredSizeWidget {
                   ],
                 ),
               ],
-            ),
-          ),
-          GestureDetector(
-            onTap: onNotificationTap ?? () => showThemeMenu(context),
-            child: Container(
-              width: 38.rh(context),
-              height: 38.rh(context),
-              decoration: BoxDecoration(
-                color: context.notificationContainerColor,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Icon(
-                  Icons.brightness_medium_rounded,
-                  color: context.whiteColor,
-                  size: 20.rf(context),
-                ),
-              ),
             ),
           ),
         ],

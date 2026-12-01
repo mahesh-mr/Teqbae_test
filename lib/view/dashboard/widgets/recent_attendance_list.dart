@@ -26,7 +26,7 @@ class RecentAttendanceList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final attendanceProvider = context.watch<AttendanceProvider>();
-    final records = attendanceProvider.records.take(5).toList();
+    final records = attendanceProvider.records.toList();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.rw(context)),
@@ -84,7 +84,7 @@ class RecentAttendanceList extends StatelessWidget {
               padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: records.length,
+              itemCount: attendanceProvider.records.length,
               separatorBuilder: (_, __) => SizedBox(height: 5.rh(context)),
               itemBuilder: (context, index) {
                 final record = records[index];

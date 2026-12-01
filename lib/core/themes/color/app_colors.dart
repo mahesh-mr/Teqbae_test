@@ -19,7 +19,10 @@ Color kGreenColor2 = Color(0xFF34C759);
 Color kGreenColor3 = Color(0xFF34C759);
 
 //! light mode
-Color kLightPrimaryColor = const Color(0xFFF1F1F3);
+//Color kLightPrimaryColor = const Color(0xFFF1F1F3);
+Color kLightPrimaryColor = const Color(0xFF04483B);
+Color kLightPrimarysecondColor = const Color(0xFF04483B);
+
 // Color kLightsecondaryColor = const Color(0xFF333740);
 Color kLightsecondaryColor = const Color(0xFF333740);
 // Color kLightTextColor = const Color(0xFF010102);
@@ -32,6 +35,7 @@ Color kLightContainerGrayColor = const Color(0xFFD6DCE1);
 
 //!dark mode
 Color kDarkPrimaryColor = const Color(0xFF010102);
+Color kDarkPrimaryframeColor = const Color(0xFF242426);
 Color kDarkSecondaryColor = const Color(0xFFEBEDFA);
 Color kDarkTextColor = const Color(0xFFFFFFFF);
 Color kDarkMainCardColor = const Color(0xFF17171A);

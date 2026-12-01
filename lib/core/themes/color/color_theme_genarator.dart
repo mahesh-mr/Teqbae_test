@@ -8,12 +8,20 @@ class AppThemeColors {
 
   AppThemeColors(this.isDark);
 
+  Color get buttonForegroundColor =>
+      isDark ? kDarkTextColor : kLightPrimaryColor;
+  Color get homeframeColor =>
+      isDark ? kDarkPrimaryframeColor : kLightPrimaryColor;
+  Color get homeradinatColor =>
+      isDark ? kDarkPrimaryframeColor : kLightPrimarysecondColor;
+  Color get mainTextColor =>
+      isDark ? kLightMainCardColor : kLightsecondaryColor;
+
   Color get primaryColor => isDark ? kDarkPrimaryColor : kLightPrimaryColor;
   Color get secondaryColor => isDark ? kPrimaryGrey : kLightsecondaryColor;
   Color get textColor => isDark ? kLightTextColor : kDarkTextColor;
   Color get textColor2 => isDark ? kDarkTextColor : kLightTextColor;
-  Color get mainTextColor =>
-      isDark ? kLightMainCardColor : kLightsecondaryColor;
+
   Color get hintTextColor => isDark ? kLightMainCardColor : kPrimaryGrey;
   Color get borderColor => isDark ? kLightPrimaryColor : kDarkPrimaryColor;
   Color get buttonColor => isDark ? kDarkSecondaryColor : kLightsecondaryColor;
@@ -70,6 +78,11 @@ extension GetColorThemeServices on BuildContext {
   AppThemeColors get _themeColors => AppThemeColors(isDarkMode);
 
   //* frame colors
+
+  Color get buttonForegroundColor => _themeColors.buttonForegroundColor;
+  Color get homeframeColor => _themeColors.homeframeColor;
+  Color get homeradinatColor => _themeColors.homeradinatColor;
+
   Color get primaryColor => _themeColors.primaryColor;
   Color get secondaryColor => _themeColors.secondaryColor;
   Color get textColor => _themeColors.textColor;
