@@ -32,9 +32,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final lngController = TextEditingController(
       text: LocationService.officeLongitude.toString(),
     );
-    final radiusController = TextEditingController(text: "9404916.1"
-        //LocationService.permittedRadiusMeters.toInt().toString(),
-        );
+    final radiusController = TextEditingController(
+      text: LocationService.permittedRadiusMeters.toInt().toString(),
+    );
     bool isFetchingCurrentLoc = false;
 
     showModalBottomSheet(
@@ -327,7 +327,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final employee = dashboardProvider.employee;
 
     final String officeCoordSummary =
-        "${LocationService.officeLatitude.toStringAsFixed(4)}, ${LocationService.officeLongitude.toStringAsFixed(4)} • ${9404916.1}m";
+        "${LocationService.officeLatitude.toStringAsFixed(4)}, ${LocationService.officeLongitude.toStringAsFixed(4)} • ${LocationService.permittedRadiusMeters.toInt()}m";
 
     return SafeArea(
       child: SingleChildScrollView(
