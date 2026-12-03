@@ -156,9 +156,7 @@ class ProfileScreen extends StatelessWidget {
           _buildCardRow(
             context,
             "Department",
-            employee.department.isNotEmpty
-                ? employee.department
-                : "-",
+            employee.department.isNotEmpty ? employee.department : "-",
           ),
           if (employee.office != null)
             _buildCardRow(
